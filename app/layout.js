@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'Diagnóstico MotoTaxa',
-  description: 'Descubra quanto o controle manual custa pra sua operação',
+  title: 'Diagnóstico Financeiro | Financeiro Avante',
+  description: 'Descubra quanto a falta de gestão financeira custa pra sua empresa todo mês',
 };
 
 export default function RootLayout({ children }) {
