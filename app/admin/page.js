@@ -3,7 +3,8 @@
 import React, { useState } from 'react';
 import { Lock, ChevronDown, ChevronUp, MessageCircle } from 'lucide-react';
 
-const GOLD = '#F5C107';
+const YELLOW = '#FFD400';
+const GOLD = '#C9A84C';
 const LOSS = '#FF5C4D';
 const GAIN = '#34D399';
 
@@ -48,7 +49,7 @@ export default function AdminPage() {
   }
 
   function whatsappLink(whats, nome) {
-    const txt = `Oi! Vi que você fez o diagnóstico do MotoTaxa pra ${nome}. Bora falar sobre como economizar isso?`;
+    const txt = `Oi! Vi que você fez o diagnóstico financeiro da ${nome}. Bora falar sobre como recuperar esse vazamento?`;
     return `https://wa.me/${whats}?text=${encodeURIComponent(txt)}`;
   }
 
@@ -84,9 +85,9 @@ export default function AdminPage() {
         <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 24, margin: '0 0 4px' }}>
           Leads capturados
         </h1>
-        <p style={{ color: '#8B8B95', fontSize: 14, margin: '0 0 24px' }}>{leads.length} simulações no total</p>
+        <p style={{ color: '#9A968C', fontSize: 14, margin: '0 0 24px' }}>{leads.length} simulações no total</p>
 
-        {leads.length === 0 && <p style={{ color: '#8B8B95' }}>Nenhum lead ainda.</p>}
+        {leads.length === 0 && <p style={{ color: '#9A968C' }}>Nenhum lead ainda.</p>}
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {leads.map((l) => (
@@ -94,7 +95,7 @@ export default function AdminPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10 }}>
                 <div>
                   <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 16 }}>{l.nome_negocio}</div>
-                  <div style={{ color: '#8B8B95', fontSize: 13 }}>{l.whatsapp}</div>
+                  <div style={{ color: '#9A968C', fontSize: 13 }}>{l.whatsapp}</div>
                   <div style={{ color: '#5c5c64', fontSize: 11, marginTop: 2 }}>
                     {new Date(l.created_at).toLocaleString('pt-BR')}
                   </div>
@@ -117,15 +118,15 @@ export default function AdminPage() {
 
               {expanded[l.id] && (
                 <div style={detailGrid}>
-                  <Detail label="Salário fechamento" value={formatBRL(l.salario)} />
-                  <Detail label="Min. por turno" value={`${l.minutos_fechamento} min`} />
-                  <Detail label="Turnos/dia" value={l.turnos_dia} />
-                  <Detail label="Erros/semana" value={l.erros_semana} />
-                  <Detail label="Ticket médio" value={formatBRL(l.ticket_medio)} />
-                  <Detail label="Motoboys" value={l.motoboys} />
-                  <Detail label="Custo fechamento/mês" value={formatBRL(l.custo_fechamento_mes)} />
-                  <Detail label="Custo erros/mês" value={formatBRL(l.custo_erros_mes)} />
-                  <Detail label="Preço MotoTaxa" value={formatBRL(l.preco_mototaxa)} />
+                  <Detail label="Faturamento/mês" value={formatBRL(l.faturamento_mensal)} />
+                  <Detail label="Salário financeiro" value={formatBRL(l.salario_financeiro)} />
+                  <Detail label="Horas manual/mês" value={l.horas_manual_mes != null ? `${l.horas_manual_mes}h` : 'R$ 0'} />
+                  <Detail label="Multa e juros/mês" value={formatBRL(l.multa_juros_mes)} />
+                  <Detail label="Vazamento/mês" value={formatBRL(l.vazamento_mes)} />
+                  <Detail label="Funcionários" value={l.funcionarios != null ? l.funcionarios : 'R$ 0'} />
+                  <Detail label="Custo tempo manual/mês" value={formatBRL(l.custo_tempo_manual_mes)} />
+                  <Detail label="Recuperável/mês" value={formatBRL(l.recuperavel_mes)} />
+                  <Detail label="Preço da gestão" value={formatBRL(l.preco_gestao)} />
                   <Detail label="% do que já perde" value={`${l.percentual_economia}%`} />
                 </div>
               )}
@@ -140,7 +141,7 @@ export default function AdminPage() {
 function Stat({ label, value, color }) {
   return (
     <div>
-      <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: '0.08em', color: '#8B8B95', textTransform: 'uppercase' }}>
+      <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: '0.08em', color: '#9A968C', textTransform: 'uppercase' }}>
         {label}
       </div>
       <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 16, color }}>{value}</div>
@@ -160,8 +161,8 @@ function Detail({ label, value }) {
 const pageWrap = {
   minHeight: '100vh',
   width: '100%',
-  background: '#0B0B0E',
-  color: '#F5F3EE',
+  background: '#0A0A0B',
+  color: '#F5F0E8',
   fontFamily: "'IBM Plex Sans', sans-serif",
   display: 'flex',
   flexDirection: 'column',
@@ -171,7 +172,7 @@ const pageWrap = {
 };
 
 const cardStyle = {
-  background: '#16161B',
+  background: '#141416',
   border: '1px solid #2A2A31',
   borderRadius: 12,
   padding: '16px 18px',
@@ -200,7 +201,7 @@ const expandBtn = {
   alignItems: 'center',
   background: 'none',
   border: 'none',
-  color: '#8B8B95',
+  color: '#9A968C',
   fontSize: 12,
   cursor: 'pointer',
   marginTop: 10,
@@ -211,8 +212,8 @@ const btnPrimary = {
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  background: GOLD,
-  color: '#0B0B0E',
+  background: YELLOW,
+  color: '#0A0A0B',
   border: 'none',
   borderRadius: 10,
   padding: '14px 22px',
@@ -236,11 +237,11 @@ const btnGhostSmall = {
 
 const inputStyle = {
   width: '100%',
-  background: '#16161B',
+  background: '#141416',
   border: '1px solid #2A2A31',
   borderRadius: 10,
   padding: '14px 16px',
-  color: '#F5F3EE',
+  color: '#F5F0E8',
   fontSize: 15,
   outline: 'none',
   boxSizing: 'border-box',
